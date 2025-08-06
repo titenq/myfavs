@@ -1,33 +1,18 @@
+import authFetch from '@/api/auth/authFetch';
 import { backendBaseUrl } from '@/helpers/baseUrl';
-import { IGenericError } from '@/interfaces/errorInterface';
+import { ICreateFolderResponse } from '@/interfaces/userFoldersInterface';
+import { ApiResponse } from '@/types/apiTypes';
 
-const createFolder = async (userId: string, folderName: string): Promise<{ ok: true } | IGenericError> => {
-  try {
-    const response = await fetch(`${backendBaseUrl}/folders/${userId}`, {
-      method: 'POST',
-      credentials: 'include',
-      headers: {
-        'Content-Type': 'application/json; charset=utf-8'
-      },
-      body: JSON.stringify({ folderName })
-    });
+const createFolder = async (
+  userId: string,
+  folderName: string
+): ApiResponse<ICreateFolderResponse> => {
+  const response = await authFetch<ICreateFolderResponse>(`${backendBaseUrl}/folders/${userId}`, {
+    method: 'POST',
+    body: JSON.stringify({ folderName }),
+  });
 
-    if (!response.ok) {
-      const data: IGenericError = await response.json();
-
-      return data;
-    }
-
-    return { ok: true };
-  } catch (_error) {
-    const errorMessage: IGenericError = {
-      error: true,
-      message: 'erro ao criar pasta',
-      statusCode: 400
-    }
-
-    return errorMessage;
-  }
+  return response;
 };
 
 export default createFolder;

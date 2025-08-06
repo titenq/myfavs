@@ -1,33 +1,26 @@
+import authFetch from '@/api/auth/authFetch';
 import { backendBaseUrl } from '@/helpers/baseUrl';
-import { IGenericError } from '@/interfaces/errorInterface';
+import {
+  IEditFolderParams,
+  IEditFolderResponse,
+} from '@/interfaces/userFoldersInterface';
+import { ApiResponse } from '@/types/apiTypes';
 
-const editFolder = async (userId: string, editFolderId: string, editFolderName: string): Promise<{ ok: true } | IGenericError> => {
-  try {
-    const response = await fetch(`${backendBaseUrl}/folders/${userId}`, {
+
+const editFolder = async (
+  params: IEditFolderParams,
+): ApiResponse<IEditFolderResponse> => {
+  const { userId, editFolderId, editFolderName } = params;
+
+  const response = await authFetch<IEditFolderResponse>(
+    `${backendBaseUrl}/folders/${userId}`,
+    {
       method: 'PUT',
-      credentials: 'include',
-      headers: {
-        'Content-Type': 'application/json; charset=utf-8'
-      },
-      body: JSON.stringify({ editFolderId, editFolderName })
-    });
+      body: JSON.stringify({ editFolderId, editFolderName }),
+    },
+  );
 
-    if (!response.ok) {
-      const data: IGenericError = await response.json();
-
-      return data;
-    }
-
-    return { ok: true };
-  } catch (_error) {
-    const errorMessage: IGenericError = {
-      error: true,
-      message: 'erro ao editar pasta',
-      statusCode: 400
-    }
-
-    return errorMessage;
-  }
+  return response;
 };
 
 export default editFolder;

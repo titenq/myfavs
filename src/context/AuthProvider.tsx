@@ -41,7 +41,7 @@ const AuthProvider: FC<IAuthProviderProps> = ({ children }) => {
         setIsLoggedIn(true);
 
         Cookies.set('user', JSON.stringify(response), {
-          expires: 1,
+          expires: 7,
           secure: true,
           sameSite: 'none'
         });

@@ -1,32 +1,14 @@
+import authFetch from '@/api/auth/authFetch';
 import { backendBaseUrl } from '@/helpers/baseUrl';
 import { ILogoutResponse } from '@/interfaces/authInterface';
-import { IGenericError } from '@/interfaces/errorInterface';
+import { ApiResponse } from '@/types/apiTypes';
 
-const authLogout = async (): Promise<ILogoutResponse | IGenericError> => {
-  try {
-    const response = await fetch(`${backendBaseUrl}/auth/logout`, {
-      method: 'POST',
-      credentials: 'include'
-    });
+const authLogout = async (): ApiResponse<ILogoutResponse> => {
+  const response = await authFetch<ILogoutResponse>(`${backendBaseUrl}/auth/logout`, {
+    method: 'POST',
+  });
 
-    if (!response.ok) {
-      const data: IGenericError = await response.json();
-
-      return data;
-    }
-
-    const data: ILogoutResponse = await response.json();
-
-    return data;
-  } catch (_error) {
-    const errorMessage: IGenericError = {
-      error: true,
-      message: 'erro ao fazer logout',
-      statusCode: 400
-    }
-
-    return errorMessage;
-  }
+  return response;
 };
 
 export default authLogout;

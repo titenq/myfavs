@@ -7,8 +7,8 @@ const getLinks = async (): Promise<ILinkResponse[] | IGenericError> => {
     const response = await fetch(`${backendBaseUrl}/folders/links`, {
       method: 'GET',
       headers: {
-        'Content-Type': 'application/json; charset=utf-8'
-      }
+        'Content-Type': 'application/json; charset=utf-8',
+      },
     });
 
     if (!response.ok) {
@@ -24,8 +24,8 @@ const getLinks = async (): Promise<ILinkResponse[] | IGenericError> => {
     const errorMessage: IGenericError = {
       error: true,
       message: 'erro ao buscar links',
-      statusCode: 400
-    }
+      statusCode: 400,
+    };
 
     return errorMessage;
   }

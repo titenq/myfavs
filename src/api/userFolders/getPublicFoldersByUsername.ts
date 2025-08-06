@@ -1,35 +1,14 @@
+import authFetch from '@/api/auth/authFetch';
 import { backendBaseUrl } from '@/helpers/baseUrl';
-import { IGenericError } from '@/interfaces/errorInterface';
 import { IUserFolder } from '@/interfaces/userFoldersInterface';
+import { ApiResponse } from '@/types/apiTypes';
 
-const getPublicFoldersByUsername = async (username: string): Promise<IUserFolder | IGenericError> => {
-  try {
-    const response = await fetch(`${backendBaseUrl}/folders/public/${username}`, {
-      method: 'GET',
-      credentials: 'include',
-      headers: {
-        'Content-Type': 'application/json; charset=utf-8'
-      }
-    });
+const getPublicFoldersByUsername = async (
+  username: string,
+): ApiResponse<IUserFolder> => {
+  const response = await authFetch<IUserFolder>(`${backendBaseUrl}/folders/public/${username}`);
 
-    if (!response.ok) {
-      const data: IGenericError = await response.json();
-
-      return data;
-    }
-
-    const data: IUserFolder = await response.json();
-
-    return data;
-  } catch (_error) {
-    const errorMessage: IGenericError = {
-      error: true,
-      message: 'erro ao buscar as pastas do usuário',
-      statusCode: 400
-    }
-
-    return errorMessage;
-  }
+  return response;
 };
 
 export default getPublicFoldersByUsername;

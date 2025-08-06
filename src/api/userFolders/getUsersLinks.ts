@@ -7,8 +7,8 @@ const getUsersLinks = async (): Promise<IUsersLinks[] | IGenericError> => {
     const response = await fetch(`${backendBaseUrl}/users`, {
       method: 'GET',
       headers: {
-        'Content-Type': 'application/json; charset=utf-8'
-      }
+        'Content-Type': 'application/json; charset=utf-8',
+      },
     });
 
     if (!response.ok) {
@@ -24,8 +24,8 @@ const getUsersLinks = async (): Promise<IUsersLinks[] | IGenericError> => {
     const errorMessage: IGenericError = {
       error: true,
       message: 'erro ao buscar usuários',
-      statusCode: 400
-    }
+      statusCode: 400,
+    };
 
     return errorMessage;
   }

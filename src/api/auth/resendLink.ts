@@ -6,11 +6,10 @@ const resendLink = async (resendLink: IResendLink): Promise<IResendLinkResponse 
   try {
     const response = await fetch(`${backendBaseUrl}/auth/resend-link`, {
       method: 'POST',
-      credentials: 'include',
       headers: {
-        'Content-Type': 'application/json; charset=utf-8'
+        'Content-Type': 'application/json; charset=utf-8',
       },
-      body: JSON.stringify(resendLink)
+      body: JSON.stringify(resendLink),
     });
 
     if (!response.ok) {
@@ -26,8 +25,8 @@ const resendLink = async (resendLink: IResendLink): Promise<IResendLinkResponse 
     const errorMessage: IGenericError = {
       error: true,
       message: 'erro ao reenviar link',
-      statusCode: 400
-    }
+      statusCode: 400,
+    };
 
     return errorMessage;
   }

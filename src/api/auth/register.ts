@@ -12,12 +12,11 @@ const register = async (registerData: IRegisterRequest): Promise<IUserResponse |
 
     const response = await fetch(`${backendBaseUrl}/auth/register`, {
       method: 'POST',
-      credentials: 'include',
       headers: {
         'Content-Type': 'application/json; charset=utf-8',
-        'X-Recaptcha-Token': recaptchaToken!
+        'X-Recaptcha-Token': recaptchaToken!,
       },
-      body: JSON.stringify(restData)
+      body: JSON.stringify(restData),
     });
 
     if (!response.ok) {
@@ -33,8 +32,8 @@ const register = async (registerData: IRegisterRequest): Promise<IUserResponse |
     const errorMessage: IGenericError = {
       error: true,
       message: 'erro ao se cadastrar',
-      statusCode: 400
-    }
+      statusCode: 400,
+    };
 
     return errorMessage;
   }

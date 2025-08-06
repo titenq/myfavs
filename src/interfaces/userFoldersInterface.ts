@@ -40,3 +40,81 @@ export interface IDeleteLinkProps {
   linkUrl: string;
   linkPicture: string | null;
 }
+
+export interface IDeleteLinkParams {
+  userId: string;
+  deleteLinkProps: IDeleteLinkProps;
+}
+
+export interface IDeleteLinkResponse {
+  ok: true;
+}
+
+export interface ICreateFolderResponse {
+  ok: true;
+}
+
+export interface ICreateLinkResponse {
+  ok: true;
+}
+
+export interface ICreateLinkSubfolderParams {
+  userId: string;
+  link: ILinkBody;
+  folderId: string;
+  subfolderName: string;
+}
+
+export interface ICreateLinkSubfolderResponse {
+  picture: string;
+}
+
+export interface ICreateSubfolderParams {
+  userId: string;
+  subfolderName: string;
+  folderId: string;
+}
+  
+export interface ICreateSubfolderResponse {
+  ok: true;
+}
+
+export interface IDeleteFolderParams {
+  userId: string;
+  deleteFolderId: string;
+}
+
+export interface IDeleteFolderResponse {
+  ok: true;
+}
+
+export interface IDeleteSubfolderParams {
+  userId: string;
+  deleteFolderId: string;
+  deleteSubfolderName: string;
+}
+
+export interface IDeleteSubfolderResponse {
+  ok: true;
+}
+
+export interface IEditFolderParams {
+  userId: string;
+  editFolderId: string;
+  editFolderName: string;
+}
+
+export interface IEditFolderResponse {
+  ok: true;
+}
+
+export interface IEditSubfolderParams {
+  userId: string;
+  editFolderId: string;
+  editSubfolderName: string;
+  editOldSubfolderName: string;
+}
+
+export interface IEditSubfolderResponse {
+  ok: true;
+}

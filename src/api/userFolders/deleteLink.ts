@@ -1,34 +1,25 @@
+import authFetch from '@/api/auth/authFetch';
 import { backendBaseUrl } from '@/helpers/baseUrl';
-import { IGenericError } from '@/interfaces/errorInterface';
-import { IDeleteLinkProps } from '@/interfaces/userFoldersInterface';
+import {
+  IDeleteLinkParams,
+  IDeleteLinkResponse,
+} from '@/interfaces/userFoldersInterface';
+import { ApiResponse } from '@/types/apiTypes';
 
 const deleteLink = async (
-  userId: string,
-  deleteLinkProps: IDeleteLinkProps
-): Promise<{ ok: true } | IGenericError> => {
-  try {
-    const response = await fetch(`${backendBaseUrl}/folders/${userId}/link`, {
+  params: IDeleteLinkParams,
+): ApiResponse<IDeleteLinkResponse> => {
+  const { userId, deleteLinkProps } = params;
+
+  const response = await authFetch<IDeleteLinkResponse>(
+    `${backendBaseUrl}/folders/${userId}/link`,
+    {
       method: 'DELETE',
-      credentials: 'include',
-      headers: {
-        'Content-Type': 'application/json; charset=utf-8'
-      },
-      body: JSON.stringify(deleteLinkProps)
-    });
+      body: JSON.stringify(deleteLinkProps),
+    },
+  );
 
-    if (!response.ok) {
-      const data: IGenericError = await response.json();
-      return data;
-    }
-
-    return { ok: true };
-  } catch (_error) {
-    return {
-      error: true,
-      message: 'erro ao deletar link',
-      statusCode: 400
-    };
-  }
+  return response;
 };
 
 export default deleteLink;

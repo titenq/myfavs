@@ -9,12 +9,11 @@ const login = async (loginData: ILoginData): Promise<IUser | IGenericError> => {
 
     const response = await fetch(`${backendBaseUrl}/auth/login`, {
       method: 'POST',
-      credentials: 'include',
       headers: {
         'Content-Type': 'application/json; charset=utf-8',
-        'X-Recaptcha-Token': recaptchaToken!
+        'X-Recaptcha-Token': recaptchaToken!,
       },
-      body: JSON.stringify({ email, password })
+      body: JSON.stringify({ email, password }),
     });
 
     if (!response.ok) {
@@ -30,8 +29,8 @@ const login = async (loginData: ILoginData): Promise<IUser | IGenericError> => {
     const errorMessage: IGenericError = {
       error: true,
       message: 'erro ao fazer login',
-      statusCode: 400
-    }
+      statusCode: 400,
+    };
 
     return errorMessage;
   }
